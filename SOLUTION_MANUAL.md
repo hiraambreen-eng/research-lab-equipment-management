@@ -84,11 +84,32 @@ The Reports screen runs seven SQL queries, then Python's `csv.writer` writes hea
 
 ## Manual desktop verification
 
-1. From the project directory run `.\.venv\Scripts\python.exe app.py --db runtime/manual.sqlite3 --seed`, then run the same command without `--seed`. Use a fresh filename for a clean repeat.
-2. Check the dashboard for 8 Available, 2 On loan, 1 In service, 1 Archived, and 1 Overdue on the seed day. Compare with `SELECT status,count(*) FROM inventory GROUP BY status` and `SELECT count(*) FROM loans WHERE returned IS NULL AND due < date('now','localtime')`.
-3. In Equipment, register tag `QA-001` with name `QA scale` and category `Scale`. Add fictional metadata, edit the name, type `QA-001` into search, and select the Available filter.
-4. Register `QA Researcher` with code `QA-R-001` and email `qa@example.invalid`. In Issue and return, issue `QA-001` with the default due date and condition `Working`. Check the updated dashboard. Reopen Issue and confirm that the item is absent from the picker. Select the loan, click Return, record condition `Intact`, save, and verify Available in Equipment.
-5. Start a Calibration for `QA-001` with problem description `QA check`. Confirm that it is absent from the Issue picker. Select the calibration, click Complete, enter outcome `Passed` and a calibration date in the next 30 days, and verify Available again. Check the dashboard calibration count. Automated tests exercise direct rejection of invalid issue attempts.
+Create a disposable SQLite snapshot of the expanded demo and launch the app against that snapshot from PowerShell. Run the expanded seed command in the README first if the baseline database is absent.
+
+```powershell
+$verificationDb = "runtime/manual-$([guid]::NewGuid().ToString('N')).sqlite3"
+$snapshotScript = @'
+import sqlite3
+import sys
+from contextlib import closing
+from pathlib import Path
+
+source = Path("runtime/expanded.sqlite3").resolve().as_uri() + "?mode=ro"
+target = Path(sys.argv[1])
+with closing(sqlite3.connect(source, uri=True)) as original:
+    target.touch(exist_ok=False)
+    with closing(sqlite3.connect(target)) as snapshot:
+        original.backup(snapshot)
+'@
+.\.venv\Scripts\python.exe -c $snapshotScript $verificationDb
+if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe app.py --db $verificationDb }
+```
+
+1. Check the Dashboard for 50 active, 32 Available, 12 Issued and 6 Under maintenance at launch. Overdue and calibration counts depend on the local date. Compare with `SELECT status,count(*) FROM inventory GROUP BY status` and `SELECT count(*) FROM loans WHERE returned IS NULL AND due < date('now','localtime')`.
+2. In Equipment, register tag `QA-MANUAL-001` with name `QA scale` and category `Scale`. Add fictional metadata, edit the name, search for the tag, and select the Available filter.
+3. In Researchers, register `QA Researcher` with code `QA-R-MANUAL-001` and email `qa@example.invalid`. Search for the code.
+4. In Issue and return, issue `QA-MANUAL-001` with the default due date and condition `Working`. Check the updated dashboard. Reopen Issue and confirm that the item is absent from the picker. Select the loan, click Return, record condition `Intact`, save, and verify Available in Equipment.
+5. In Maintenance and calibration, start a Calibration for `QA-MANUAL-001` with problem description `QA check`. Confirm that it is absent from the Issue picker. Select the calibration, click Complete, enter outcome `Passed` and a calibration date in the next 30 days, and verify Available again.
 6. Export all seven CSVs through Reports to a test directory. Open them with `csv.reader` or a spreadsheet application and check headers and rows against their corresponding tables and reports. Create a backup through Backup at a new path and check it using `sqlite3.connect` and `PRAGMA integrity_check`; expect `ok`. Run `PRAGMA foreign_key_check` and expect zero rows. Try the same backup filename again and verify the app reports that it already exists.
 7. Close and relaunch with the same database. Find the edited equipment, the researcher, the returned loan, and the completed calibration. Use Windows Snipping Tool to capture the verified screens and review each capture before adding it to the project.
 

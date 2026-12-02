@@ -8,5 +8,10 @@ Proposed repository name is `hiraambreen-eng/research-lab-equipment-management`.
 - [x] Reconcile Phase II requirements and verify the expanded demo separately from Phase I.
 - [ ] Complete interactive desktop walkthrough and capture genuine screenshots.
 - [x] Confirm the proposed commit email with the user and configure it locally for Project 02.
-- [ ] Confirm ownership and MIT license selection. Source uses Python standard-library modules and includes no bundled third-party code or media.
+- [x] Match the local commit email to the authenticated `hiraambreen-eng` profile using the GitHub connector. GitHub CLI was unavailable in the audit environment. The connector profile did not expose GitHub's email verification flag.
+- [x] Confirm ownership and add the [MIT license](LICENSE) for the original project code. The source imports only standard-library or local modules. The tracked inventory contains no bundled third-party code, fonts, or media.
 - [ ] Obtain explicit approval before creating the proposed remote or pushing files.
+
+Proposed visibility is public. The repository description is “A Python desktop application for research laboratory equipment inventory, researcher management, equipment lending, maintenance scheduling, SQLite database management, CSV reporting and database backups.”
+
+Proposed topics are `python`, `tkinter`, `sqlite`, `sql`, `inventory-management`, `laboratory-management`, `desktop-application`, `crud`, and `software-engineering`.

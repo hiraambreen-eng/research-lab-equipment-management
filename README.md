@@ -23,6 +23,12 @@ To create and open the Phase II dataset in a separate empty database:
 
 Use `--as-of YYYY-MM-DD` with `--seed-expanded` for reproducible record dates. Reopening an existing Phase I database applies additive schema changes. Existing records are kept, legacy researchers receive a stable code, and unknown metadata remains blank.
 
+The expanded demo starts with 50 equipment items, 20 researchers, 12 active loans, 20 returned loans, 6 active service records, and 8 completed service records. The initial inventory distribution is 32 available, 12 issued, and 6 under maintenance. The Reports screen exports inventory, current loans, complete loan history, overdue loans, maintenance history, upcoming calibrations, and researchers.
+
+## Verification
+
+All 16 regression tests passed in the final release audit. The Tkinter entry point started on a disposable copy. The earlier automated widget walkthrough covered all seven screens. Manual desktop verification and screenshots are pending.
+
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 ```
@@ -34,6 +40,7 @@ Use `--as-of YYYY-MM-DD` with `--seed-expanded` for reproducible record dates. R
   .gitignore
   app.py
   lab.py
+  LICENSE
   test_lab.py
   README.md
   SOLUTION_MANUAL.md
@@ -44,3 +51,5 @@ Use `--as-of YYYY-MM-DD` with `--seed-expanded` for reproducible record dates. R
 Local generated directories include `.venv/`, `runtime/`, `exports/`, `backups/`, and `__pycache__/`.
 
 The [solution manual](SOLUTION_MANUAL.md) includes the schema diagram and manual verification steps. The [project summary](PROJECT_SUMMARY.md) records the verification results. The [publication checklist](PUBLICATION_CHECKLIST.md) lists the release gates.
+
+The original project code is distributed under the [MIT License](LICENSE).

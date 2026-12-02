@@ -28,3 +28,9 @@ The original database still contains 12 equipment, 6 researchers, 3 loans and 2 
 The final Phase II suite passed 16 tests in 2.279 seconds with zero failures and zero skips. A programmatic Tk widget walkthrough exercised all seven screens, including data entry, edit, issue and return, dashboard refresh, service completion, export, backup and reopening the database. The walkthrough supplied file paths in place of interacting with the native file picker. The desktop helper did not enumerate a targetable app window, so manual interaction and genuine screenshots remain pending.
 
 The expanded CSVs were read back and matched query results. Data-row counts were 50 inventory, 12 current loans, 32 complete loan history, 4 overdue loans, 14 maintenance history, 10 upcoming calibration and 20 researchers. The expanded backup opened read-only, returned `ok` for integrity, had zero foreign-key violations and rejected a second attempt at the same destination.
+
+## Phase III release audit
+
+All 16 regression tests passed in 2.294 seconds. The actual Tkinter entry point started using the dedicated environment and a disposable SQLite copy of the expanded demo. The process remained running during the startup check. Manual desktop interaction and screenshots remain pending because the desktop helper previously could not target the Tk window.
+
+A fresh virtual environment created with `--without-pip` successfully seeded an expanded database. The original and expanded demo databases and audited backup passed integrity and foreign-key checks. Fresh and existing expanded CSVs matched the seven report queries. A new backup passed verification and refused reuse of the destination.
