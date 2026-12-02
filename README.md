@@ -27,7 +27,9 @@ The expanded demo starts with 50 equipment items, 20 researchers, 12 active loan
 
 ## Verification
 
-All 16 regression tests passed in the final release audit. The Tkinter entry point started on a disposable copy. The earlier automated widget walkthrough covered all seven screens. Manual desktop verification and screenshots are pending.
+The interface includes a navy sidebar, live dashboard cards and equipment distribution chart, status-colored tables, and dedicated CSV export and backup screens. All 16 regression tests passed after the redesign. Automated Tk checks covered all seven redesigned screens at 900×640, 1180×740, and 1400×850. The user confirmed manual navigation on the earlier interface. Manual inspection and screenshots of the redesign are pending.
+
+Use the disposable-copy launch procedure in the [solution manual](SOLUTION_MANUAL.md) to try the redesigned interface with fictional records.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v

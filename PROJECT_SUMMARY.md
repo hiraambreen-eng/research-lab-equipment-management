@@ -34,3 +34,11 @@ The expanded CSVs were read back and matched query results. Data-row counts were
 All 16 regression tests passed in 2.294 seconds. The actual Tkinter entry point started using the dedicated environment and a disposable SQLite copy of the expanded demo. The process remained running during the startup check. Manual desktop interaction and screenshots remain pending because the desktop helper previously could not target the Tk window.
 
 A fresh virtual environment created with `--without-pip` successfully seeded an expanded database. The original and expanded demo databases and audited backup passed integrity and foreign-key checks. Fresh and existing expanded CSVs matched the seven report queries. A new backup passed verification and refused reuse of the destination.
+
+## Professional interface verification
+
+The user manually navigated all seven screens on the earlier interface. The redesigned interface was checked programmatically using real Tk widgets and a disposable copy of the expanded database. All seven screens rendered at 900×640, 1180×740, and 1400×850. Geometry assertions checked control visibility, label and button widths, and window bounds. The dashboard reflected a new loan, and the Canvas chart rendered the equipment distribution.
+
+The walkthrough exercised registration, editing, searching, filtering, researcher registration, issue and return, service completion, seven CSV exports and database backup. It supplied file paths programmatically instead of interacting with native dialogs. All CSVs matched the report queries, and the backup passed integrity and foreign-key checks and rejected reuse of the destination. SHA-256 checks showed the original and expanded demo databases were byte-for-byte unchanged.
+
+The 16 regression tests passed in 2.528 seconds. The updated app process started on a separate inspection copy. The desktop automation helper could not target the window, so manual inspection and screenshots of the redesign remain pending.
