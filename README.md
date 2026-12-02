@@ -1,6 +1,6 @@
 # Research Lab Equipment Management
 
-A Windows desktop application for equipment inventory, researcher records, loans, maintenance, calibration, CSV exports, and SQLite backups.
+A functional, local, single-user Windows desktop application for equipment inventory, researcher records, loans, maintenance, calibration, CSV exports, and SQLite backups. The demonstration database contains synthetic records.
 
 ## Run on Windows
 
@@ -27,7 +27,7 @@ The expanded demo starts with 50 equipment items, 20 researchers, 12 active loan
 
 ## Verification
 
-The interface includes a navy sidebar, live dashboard cards and equipment distribution chart, status-colored tables, and dedicated CSV export and backup screens. All 16 regression tests passed after the redesign. Automated Tk checks covered all seven redesigned screens at 900×640, 1180×740, and 1400×850. The user confirmed manual navigation on the earlier interface. Manual inspection and screenshots of the redesign are pending.
+The interface includes a navy sidebar, live dashboard cards and equipment distribution chart, status-colored tables, and dedicated CSV export and backup screens. All 16 regression tests passed after the redesign. Automated Tk checks covered all seven redesigned screens at 900×640, 1180×740, and 1400×850. The user visually inspected all seven redesigned screens and the researcher registration dialog. Automated checks covered the transaction workflows. Additional exhaustive manual transaction testing was outside the final release verification. No screenshot files were available in the publication workspace.
 
 Use the disposable-copy launch procedure in the [solution manual](SOLUTION_MANUAL.md) to try the redesigned interface with fictional records.
 

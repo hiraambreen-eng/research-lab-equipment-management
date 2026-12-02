@@ -86,6 +86,8 @@ The Reports screen runs seven SQL queries, then Python's `csv.writer` writes hea
 
 ## Manual desktop verification
 
+The user visually inspected all seven redesigned screens and the researcher registration dialog. The steps below reproduce the optional transaction walkthrough. Automated Tk widget checks exercised those workflows. Additional exhaustive manual transactions were not performed for this release.
+
 Create a disposable SQLite snapshot of the expanded demo and launch the app against that snapshot from PowerShell. Run the expanded seed command in the README first if the baseline database is absent.
 
 ```powershell
