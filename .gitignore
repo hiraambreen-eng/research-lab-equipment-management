@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db*
+*.sqlite*
+runtime/
+backups/
+exports/
+private/
+*.csv
+*.tmp
+.env*
+*.pem
+*.key
+.vscode/
+.idea/
